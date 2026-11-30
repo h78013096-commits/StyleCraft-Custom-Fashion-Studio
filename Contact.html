@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - StyleCraft</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            width: 100%;
+            padding: 70px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 1050px;
+            background: var(--white);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        /* LEFT CONTENT */
+        .contact-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-tag {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 6px 10px;
+            margin-bottom: 20px;
+            border: 1px solid #E6E6E6;
+            border-radius: 4px;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--white);
+        }
+
+        .contact-tag::before {
+            content: "✉";
+            margin-right: 7px;
+            color: var(--gold);
+        }
+
+        .contact-left h1 {
+            color: var(--navy);
+            font-size: 46px;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-description {
+            color: #626A77;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 430px;
+            margin-bottom: 30px;
+        }
+
+        /* CONTACT DETAILS */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F5EEDC;
+            color: var(--navy);
+            border-radius: 6px;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .info-content span {
+            display: block;
+            color: #626A77;
+            font-size: 12px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .info-content strong {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* ===== CONTACT FORM ===== */
+        .contact-form {
+            background: #F8FAFC;
+            border: 1px solid #E5E9EF;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .country-code {
+            width: 100%;
+            background: var(--white);
+            border: 1px solid #E1E5EB;
+            border-radius: 5px;
+            padding: 11px 12px;
+            color: var(--navy);
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input {
+            height: 42px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9AA3B2;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .country-code:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(197, 161, 91, 0.15);
+        }
+
+        /* PHONE INPUT */
+        .phone-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .country-code {
+            width: 95px;
+            height: 42px;
+            padding: 0 6px;
+            flex-shrink: 0;
+        }
+
+        .phone-wrapper input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            border: none;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* TRUSTED BRANDS */
+        .trusted {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .trusted p {
+            color: #626A77;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .brands {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: bold;
+            opacity: 0.65;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 45px 7% 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #DDDDDD;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff25;
+            padding-top: 18px;
+            text-align: center;
+            color: #CCCCCC;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1000px) {
+            .navbar {
+                flex-direction: column;
+                padding: 22px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .nav-links a.nav-btn + a.nav-btn {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .contact-section {
+                padding: 35px 18px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 40px 25px;
+                gap: 40px;
+            }
+
+            .contact-left h1 {
+                font-size: 38px;
+            }
+
+            .trusted {
+                grid-column: auto;
+            }
+
+            .brands {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .contact-container {
+                padding: 28px 18px;
+            }
+
+            .contact-left h1 {
+                font-size: 32px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-form {
+                padding: 18px;
+            }
+
+            .brands {
+                gap: 15px;
+            }
+
+            .brand {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="navbar">
+
+        <a href="Dashboard.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- ===== CONTACT BODY ===== -->
+    <section class="contact-section">
+
+        <div class="contact-container">
+
+            <!-- LEFT SIDE -->
+            <div class="contact-left">
+
+                <div class="contact-tag">
+                    Contact
+                </div>
+
+                <h1>
+                    How can we help<br>
+                    you today?
+                </h1>
+
+                <p class="contact-description">
+                    Our dedicated customer support team is just a
+                    message or call away. Contact us for questions,
+                    feedback, or suggestions about StyleCraft.
+                </p>
+
+                <div class="contact-info">
+
+                    <div class="info-item">
+                        <div class="info-icon">✉</div>
+
+                        <div class="info-content">
+                            <span>Email:</span>
+                            <strong>info@stylecraft.com</strong>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">☎</div>
+
+                        <div class="info-content">
+                            <span>Phone:</span>
+                            <strong>+92 300 1234567</strong>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+
+                        <div class="info-content">
+                            <span>Location:</span>
+                            <strong>GCTW Sahiwal, near Faridia Park, Karbala Road</strong>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE FORM -->
+            <div class="contact-form">
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input
+                                type="text"
+                                id="firstName"
+                                name="firstName"
+                                placeholder="Enter first name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input
+                                type="text"
+                                id="lastName"
+                                name="lastName"
+                                placeholder="Enter last name"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter email address"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+
+                        <div class="phone-wrapper">
+                            <select class="country-code" name="countryCode"
+                                    aria-label="Country code">
+                                <option value="+92">🇵🇰 +92</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+971">🇦🇪 +971</option>
+                            </select>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter phone number"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Enter your question, feedback, or suggestions..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Message
+                    </button>
+
+                    <p id="formMessage"
+                       style="margin-top:15px;font-size:13px;color:#17243A;"
+                       aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+            <!-- BRANDS -->
+            <div class="trusted">
+
+                <p>StyleCraft — Your ideas, your style</p>
+
+                <div class="brands">
+                    <div class="brand">✦ Style</div>
+                    <div class="brand">◇ Design</div>
+                    <div class="brand">✧ Create</div>
+                    <div class="brand">♡ Personalize</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <!-- About -->
+            <div>
+                <h3>StyleCraft</h3>
+
+                <p>
+                    Your personal fashion studio.
+                    Design your dream outfit with your
+                    favorite colors, fabrics and styles.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="customize.html">Customize</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3>Contact Us</h3>
+
+                <p>Email: info@stylecraft.com</p>
+                <p>Phone: +92 300 0000000</p>
+                <p>Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 StyleCraft - Custom Fashion Studio.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+    
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            formMessage.textContent =
+                "Thank you! Your form has been checked. Message sending needs backend setup.";
+
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>

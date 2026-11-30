@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridal Dresses | StyleCraft</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FAF9F6;
+            color: #17243A;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .navbar {
+            background: #17243A;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #C5A15B;
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #C5A15B;
+        }
+
+        .nav-links .nav-btn {
+            background: #C5A15B;
+            color: white;
+            padding: 12px 17px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .nav-links .nav-btn:hover {
+            background: #D8BB7D;
+            color: #17243A;
+        }
+
+        /* Banner */
+        .page-banner {
+            background: #17243A;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid #C5A15B;
+        }
+
+        .page-banner h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .page-banner h1 span {
+            color: #C5A15B;
+        }
+
+        .page-banner p {
+            color: #E4E4E4;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 3px;
+            background: #C5A15B;
+            margin: 18px auto;
+        }
+
+        /* Bridal Collection */
+        .products-section {
+            width: 86%;
+            max-width: 1250px;
+            margin: 50px auto;
+            flex: 1;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #E6E0D5;
+            border-radius: 7px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(23, 36, 58, 0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            display: block;
+            background: #F1EEE7;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #A17A2D;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .customize-btn {
+            display: inline-block;
+            background: #17243A;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: #C5A15B;
+            color: #17243A;
+        }
+
+        /* Customization Note */
+        .note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 22px;
+            background: #F0E9DA;
+            border-left: 4px solid #C5A15B;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #17243A;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: #C5A15B;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-links .nav-btn {
+                padding: 9px 12px;
+            }
+
+            .page-banner h1 {
+                font-size: 32px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 380px;
+            }
+
+            .products-section {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="page-banner">
+        <h1>Bridal <span>Collection</span></h1>
+        <div class="gold-line"></div>
+        <p>
+            Discover timeless bridal elegance for your special day.
+            <br>
+            Choose your favorite design and create your dream outfit.
+        </p>
+    </section>
+
+    <!-- Products -->
+    <main class="products-section">
+
+        <div class="section-heading">
+            <h2>Our Bridal Dresses</h2>
+            <p>Elegant traditional designs for weddings and memorable celebrations.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=700&q=85"
+                    alt="Elegant bridal dress"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Royal Red Bridal Dress</h3>
+                    <p>A classic bridal style inspired by traditional wedding fashion.</p>
+                    <div class="price">PKR 85,000</div>
+                    <a href="customize.html" class="customize-btn">Customize Now</a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85"
+                    alt="Wedding celebration style"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Golden Wedding Ensemble</h3>
+                    <p>An elegant choice for a luxurious wedding celebration.</p>
+                    <div class="price">PKR 95,000</div>
+                    <a href="customize.html" class="customize-btn">Customize Now</a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+                    alt="Elegant formal dress"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Elegant Ivory Bridal Dress</h3>
+                    <p>A graceful look for brides who love soft, timeless styling.</p>
+                    <div class="price">PKR 78,000</div>
+                    <a href="customize.html" class="customize-btn">Customize Now</a>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=700&q=85"
+                    alt="Luxury fashion outfit"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Luxury Bridal Lehenga</h3>
+                    <p>A statement outfit for a grand and memorable entrance.</p>
+                    <div class="price">PKR 120,000</div>
+                    <a href="customize.html" class="customize-btn">Customize Now</a>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+                    alt="Formal occasion dress"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Pastel Bridal Outfit</h3>
+                    <p>A delicate, modern style for a romantic wedding look.</p>
+                    <div class="price">PKR 72,000</div>
+                    <a href="customize.html" class="customize-btn">Customize Now</a>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+                    alt="Fashion occasion outfit"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Designer Bridal Wear</h3>
+                    <p>A stylish outfit to celebrate your special moments.</p>
+                    <div class="price">PKR 105,000</div>
+                    <a href="customize.html" class="customize-btn">Customize Now</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="note">
+            <strong>Create Your Dream Bridal Look!</strong><br>
+            Select your preferred color, fabric, design and measurements
+            on the Customize page to personalize your outfit.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 <span>StyleCraft</span> — Custom Fashion Studio
+    </footer>
+
+</body>
+</html>

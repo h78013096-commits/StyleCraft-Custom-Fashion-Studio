@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleCraft | Customize Your Outfit</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* ===== GENERAL STYLING ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* ===== PAGE INTRODUCTION ===== */
+        .page-intro {
+            text-align: center;
+            padding: 45px 20px 30px;
+        }
+
+        .eyebrow {
+            color: #A78343;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .page-intro h1 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .page-intro h1 span {
+            color: var(--gold);
+        }
+
+        .page-intro p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ===== MAIN CUSTOMIZATION AREA ===== */
+        .custom-container {
+            width: 88%;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 15px 0 60px;
+            flex: 1;
+        }
+
+        .custom-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* ===== PREVIEW PANEL ===== */
+        .preview-panel {
+            background: var(--white);
+            border: 1px solid #E7E0D5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .preview-heading {
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px 22px;
+            font-family: Georgia, serif;
+            font-size: 21px;
+        }
+
+        .preview-image {
+            min-height: 350px;
+            background: #F0EDE7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .preview-image img {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            height: 340px;
+            object-fit: contain;
+        }
+
+        .preview-caption {
+            padding: 18px 22px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .selected-color {
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        /* ===== FORM PANEL ===== */
+        .form-panel {
+            background: var(--white);
+            border: 1px solid #E7E0D5;
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .form-panel h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group > label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .form-group select,
+        .form-group input[type="number"],
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--white);
+            border: 1px solid #D6D6D6;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 2px solid var(--gold);
+            border-color: var(--gold);
+        }
+
+        .form-group small {
+            display: block;
+            color: #777;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* COLOR OPTIONS */
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            padding: 4px 0;
+        }
+
+        .color-option {
+            position: relative;
+            display: inline-flex;
+            cursor: pointer;
+        }
+
+        .color-option input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .color-circle {
+            display: block;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #DDD;
+            outline: 2px solid transparent;
+            outline-offset: 3px;
+        }
+
+        .color-option input:checked + .color-circle {
+            outline-color: var(--gold);
+        }
+
+        .color-option input:focus-visible + .color-circle {
+            outline-color: var(--navy);
+        }
+
+        .color-name {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        /* MEASUREMENTS */
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* PRICE BOX */
+        .price-box {
+            background: #F8F4EB;
+            border: 1px solid #E6D6B7;
+            border-radius: 6px;
+            padding: 18px;
+            margin: 24px 0;
+        }
+
+        .price-box p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .price-amount {
+            font-family: Georgia, serif;
+            font-size: 29px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .price-note {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* BUTTONS */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #B18B43;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #23613C;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 45px 7% 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #DDDDDD;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff25;
+            padding-top: 18px;
+            text-align: center;
+            color: #CCCCCC;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1000px) {
+            .navbar {
+                padding: 18px 4%;
+                gap: 20px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .logo small {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links a.nav-btn {
+                padding: 11px 14px;
+            }
+
+            .custom-container {
+                width: 94%;
+            }
+
+            .custom-layout {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .nav-links a.nav-btn + a.nav-btn {
+                margin-left: 0;
+            }
+
+            .custom-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .page-intro h1 {
+                font-size: 33px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .form-panel {
+                padding: 22px 18px;
+            }
+
+            .measurement-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-image {
+                min-height: 280px;
+            }
+
+            .preview-image img {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="navbar">
+
+        <a href="Dashboard.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html" class="active">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- ===== PAGE INTRODUCTION ===== -->
+    <section class="page-intro">
+        <div class="eyebrow">DESIGNED BY YOU</div>
+
+        <h1>Customize Your <span>Outfit</span></h1>
+
+        <p>
+            Choose your fabric, select your favorite color,
+            and create a style that is uniquely yours.
+        </p>
+    </section>
+
+    <!-- ===== CUSTOMIZATION CONTENT ===== -->
+    <main class="custom-container">
+
+        <div class="custom-layout">
+
+            <!-- OUTFIT PREVIEW -->
+            <section class="preview-panel">
+
+                <h2 class="preview-heading">Your Design Preview</h2>
+
+                <div class="preview-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+                        alt="Fashion outfit preview"
+                        id="outfit-image"
+                    >
+                </div>
+
+                <div class="preview-caption">
+                    <p>
+                        Selected Color:
+                        <span class="selected-color" id="color-label">
+                            Navy Blue
+                        </span>
+                    </p>
+
+                    <p>
+                        Your final outfit may vary according to
+                        the selected fabric and design.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- CUSTOMIZATION FORM -->
+            <section class="form-panel">
+
+                <h2>Create Your Design</h2>
+
+                <p class="form-description">
+                    Fill in your preferences to customize
+                    your outfit and view an estimated price.
+                </p>
+
+                <form id="custom-form">
+
+                    <!-- PRODUCT -->
+                    <div class="form-group">
+                        <label for="product">Select Outfit</label>
+
+                        <select id="product" name="product">
+                            <option value="dress">Traditional Dress</option>
+                            <option value="suit">Two-Piece Suit</option>
+                            <option value="gown">Party Wear Gown</option>
+                        </select>
+                    </div>
+
+                    <!-- COLOR -->
+                    <div class="form-group">
+                        <label>Select Your Color</label>
+
+                        <div class="color-options">
+
+                            <label class="color-option" title="Navy Blue">
+                                <input type="radio" name="color"
+                                       value="Navy Blue" data-color="#17243A"
+                                       checked>
+                                <span class="color-circle"
+                                      style="background:#17243A"></span>
+                                <span class="color-name">Navy Blue</span>
+                            </label>
+
+                            <label class="color-option" title="Gold">
+                                <input type="radio" name="color"
+                                       value="Gold" data-color="#C5A15B">
+                                <span class="color-circle"
+                                      style="background:#C5A15B"></span>
+                                <span class="color-name">Gold</span>
+                            </label>
+
+                            <label class="color-option" title="White">
+                                <input type="radio" name="color"
+                                       value="White" data-color="#FFFFFF">
+                                <span class="color-circle"
+                                      style="background:#FFFFFF"></span>
+                                <span class="color-name">White</span>
+                            </label>
+
+                            <label class="color-option" title="Pink">
+                                <input type="radio" name="color"
+                                       value="Pink" data-color="#E8A6B0">
+                                <span class="color-circle"
+                                      style="background:#E8A6B0"></span>
+                                <span class="color-name">Pink</span>
+                            </label>
+
+                            <label class="color-option" title="Black">
+                                <input type="radio" name="color"
+                                       value="Black" data-color="#222222">
+                                <span class="color-circle"
+                                      style="background:#222222"></span>
+                                <span class="color-name">Black</span>
+                            </label>
+
+                            <label class="color-option" title="Green">
+                                <input type="radio" name="color"
+                                       value="Green" data-color="#536B52">
+                                <span class="color-circle"
+                                      style="background:#536B52"></span>
+                                <span class="color-name">Green</span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- FABRIC -->
+                    <div class="form-group">
+                        <label for="fabric">Select Fabric</label>
+
+                        <select id="fabric" name="fabric">
+                            <option value="cotton">Cotton</option>
+                            <option value="lawn">Lawn</option>
+                            <option value="silk">Silk</option>
+                            <option value="chiffon">Chiffon</option>
+                        </select>
+                    </div>
+
+                    <!-- DESIGN -->
+                    <div class="form-group">
+                        <label for="design">Design Style</label>
+
+                        <select id="design" name="design">
+                            <option value="simple">Simple Design</option>
+                            <option value="embroidered">Embroidered</option>
+                            <option value="formal">Formal / Party Wear</option>
+                        </select>
+                    </div>
+
+                    <!-- MEASUREMENTS -->
+                    <div class="form-group">
+                        <label>Measurements (in inches)</label>
+
+                        <div class="measurement-grid">
+
+                            <div>
+                                <label for="chest">Chest</label>
+                                <input type="number" id="chest"
+                                       name="chest" min="20" max="80"
+                                       step="0.5" placeholder="e.g. 36">
+                            </div>
+
+                            <div>
+                                <label for="waist">Waist</label>
+                                <input type="number" id="waist"
+                                       name="waist" min="20" max="80"
+                                       step="0.5" placeholder="e.g. 30">
+                            </div>
+
+                            <div>
+                                <label for="length">Dress Length</label>
+                                <input type="number" id="length"
+                                       name="length" min="15" max="100"
+                                       step="0.5" placeholder="e.g. 42">
+                            </div>
+
+                            <div>
+                                <label for="sleeves">Sleeve Length</label>
+                                <input type="number" id="sleeves"
+                                       name="sleeves" min="0" max="50"
+                                       step="0.5" placeholder="e.g. 22">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- REFERENCE IMAGE -->
+                    <div class="form-group">
+                        <label for="reference">
+                            Upload Reference Design (Optional)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="reference"
+                            name="reference"
+                            accept="image/*"
+                        >
+
+                        <small>
+                            Select a picture of the design you want.
+                        </small>
+                    </div>
+
+                    <!-- EXTRA NOTES -->
+                    <div class="form-group">
+                        <label for="notes">Additional Instructions</label>
+
+                        <textarea
+                            id="notes"
+                            name="notes"
+                            rows="3"
+                            placeholder="Describe any extra design details..."
+                        ></textarea>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="price-box">
+                        <p>Estimated Price</p>
+
+                        <div class="price-amount" id="price">
+                            Rs. 3,500
+                        </div>
+
+                        <div class="price-note">
+                            Sample calculation only. Final price
+                            may vary according to actual requirements.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Customization
+                    </button>
+
+                    <p id="form-message" class="message"
+                       role="status" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+<!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <!-- About -->
+            <div>
+                <h3>StyleCraft</h3>
+
+                <p>
+                    Your personal fashion studio.
+                    Design your dream outfit with your
+                    favorite colors, fabrics and styles.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="customize.html">Customize</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3>Contact Us</h3>
+
+                <p>Email: info@stylecraft.com</p>
+                <p>Phone: +92 300 0000000</p>
+                <p>Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 StyleCraft - Custom Fashion Studio.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="customization.js"></script>
+
+</body>
+</html>
