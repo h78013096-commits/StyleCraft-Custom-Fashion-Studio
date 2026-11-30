@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleCraft - Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+        .navbar {
+            background: var(--navy);
+            min-height: 90px;
+            padding: 15px 4.5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 9px;
+            letter-spacing: 4px;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links .nav-btn {
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            padding: 10px 22px;
+        }
+
+        .nav-links .login-btn {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .nav-links .nav-btn:hover {
+            background: #e0bd79;
+            color: var(--navy);
+        }
+
+        /* MAIN DASHBOARD LAYOUT */
+        .dashboard-layout {
+            display: flex;
+            min-height: calc(100vh - 150px);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--navy);
+            padding: 30px 13px;
+        }
+
+        .sidebar h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 22px;
+            padding: 5px 17px 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .sidebar h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 17px;
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .sidebar a {
+            display: block;
+            color: var(--white);
+            padding: 16px 17px;
+            margin: 7px 0;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 28px 20px;
+        }
+
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 38px;
+        }
+
+        .title-line {
+            width: 75px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 12px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .admin-info p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .admin-info strong {
+            font-size: 14px;
+        }
+
+        /* WELCOME BANNER */
+        .welcome-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: linear-gradient(110deg, #FBF4E7, #FFFDF9);
+            border: 1px solid #eee0c5;
+            border-radius: 9px;
+            padding: 25px 30px;
+            margin-bottom: 26px;
+        }
+
+        .welcome-box h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-box h2 span {
+            color: #AD843E;
+        }
+
+        .welcome-box p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .dress-icon {
+            font-size: 75px;
+            color: var(--gold);
+            padding: 0 20px;
+        }
+
+        /* STATISTICS CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #edf0f4;
+            border-radius: 9px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(23, 36, 58, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 14px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f0df;
+            border: 1px solid #ead7b2;
+            border-radius: 50%;
+            font-size: 23px;
+        }
+
+        .card h3 {
+            font-size: 12px;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .card .number {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 31px;
+            font-weight: 700;
+            padding-left: 61px;
+        }
+
+        /* RECENT ORDERS */
+        .orders-section {
+            background: var(--white);
+            border: 1px solid #edf0f4;
+            border-radius: 9px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 12px rgba(23, 36, 58, 0.04);
+        }
+
+        .orders-section h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 25px;
+        }
+
+        .orders-section .title-line {
+            margin-bottom: 20px;
+            width: 65px;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 45px 7% 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #DDDDDD;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff25;
+            padding-top: 18px;
+            text-align: center;
+            color: #CCCCCC;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1150px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sidebar {
+                width: 235px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px 15px;
+            }
+
+            .sidebar h3 {
+                font-size: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 4px 2px;
+                padding: 11px;
+            }
+
+            .main-content {
+                padding: 22px 15px;
+            }
+
+            .page-title h1 {
+                font-size: 29px;
+            }
+
+            .admin-info {
+                display: none;
+            }
+
+            .welcome-box {
+                padding: 20px;
+            }
+
+            .welcome-box h2 {
+                font-size: 24px;
+            }
+
+            .dress-icon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 29px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card .number {
+                font-size: 28px;
+            }
+
+            .orders-section {
+                padding: 16px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="Dashboard.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="Shop.html">Shop</a>
+            <a href="Customize.html">Customize</a>
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact</a>
+            <a href="login.html" class="nav-btn login-btn">Login</a>
+            <a href="Signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR: SIRF AAPKE REQUIRED LINKS -->
+        <aside class="sidebar">
+
+            <h3>Dashboard Menu</h3>
+
+            <a href="Dashboard.html" class="active">🏠 Dashboard</a>
+            <a href="index.html">🌐 Home Page</a>
+            <a href="Shop.html">🛍️ Shop Products</a>
+            <a href="Customize.html">✂️ Customize Outfit</a>
+            <a href="Contact.html">💬 Contact Support</a>
+            <a href="login.html">↪ Logout</a>
+            <a href="Signup.html">↪ Signup</a>
+
+        </aside>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="main-content">
+
+            <!-- PAGE TITLE -->
+            <div class="page-title">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-icon">♙</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <p>Welcome Back!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-box">
+                <div>
+                    <h2>Welcome to <span>StyleCraft!</span></h2>
+                    <p>
+                        Manage your fashion products, customize designs and
+                        handle customer orders all in one place.
+                    </p>
+                </div>
+
+                <div class="dress-icon">♙</div>
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <section class="cards">
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">📦</div>
+                        <h3>Total Products</h3>
+                    </div>
+                    <div class="number">25</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">🛒</div>
+                        <h3>Total Orders</h3>
+                    </div>
+                    <div class="number">0</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">🕒</div>
+                        <h3>Pending Orders</h3>
+                    </div>
+                    <div class="number">0</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">✓</div>
+                        <h3>Completed Orders</h3>
+                    </div>
+                    <div class="number">0</div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>StyleCraft</h3>
+                <p>
+                    Your personal fashion studio.
+                    Design your dream outfit with your
+                    favorite colors, fabrics and styles.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="customize.html">Customize</a>
+                    <a href="about.html">About Us</a>
+                </div>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>Email: info@stylecraft.com</p>
+                <p>Phone: +92 300 0000000</p>
+                <p>Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 StyleCraft - Custom Fashion Studio.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <script>
+        function viewOrder(orderId) {
+            alert("You selected order " + orderId);
+        }
+    </script>
+
+</body>
+</html>

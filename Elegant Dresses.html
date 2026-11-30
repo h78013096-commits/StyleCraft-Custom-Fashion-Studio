@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elegant Dresses | StyleCraft</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* ELEGANT DRESSES BANNER */
+        .banner {
+            background:
+                linear-gradient(
+                    rgba(23, 36, 58, 0.72),
+                    rgba(23, 36, 58, 0.72)
+                ),
+                url("https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            min-height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--white);
+        }
+
+        .banner h1 {
+            font-family: Georgia, serif;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .banner h1 span {
+            color: var(--gold);
+        }
+
+        .banner p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #F5F5F5;
+        }
+
+        /* COLLECTION */
+        .collection {
+            padding: 55px 7%;
+            flex: 1;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 span {
+            color: var(--gold);
+        }
+
+        .section-heading p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #777;
+        }
+
+        /* DRESS CARDS */
+        .dress-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .dress-card {
+            background: var(--white);
+            border: 1px solid #E9E1D2;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(23, 36, 58, 0.07);
+            transition: 0.3s;
+        }
+
+        .dress-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(23, 36, 58, 0.15);
+        }
+
+        .dress-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dress-info {
+            padding: 22px;
+        }
+
+        .dress-info h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .dress-info p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 13px;
+            min-height: 47px;
+        }
+
+        .price {
+            color: #A47D36;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .customize-btn {
+            display: block;
+            background: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            text-align: center;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* CUSTOM ORDER */
+        .custom-order {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .custom-order h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 14px;
+        }
+
+        .custom-order p {
+            font-size: 14px;
+            color: #EEEEEE;
+            line-height: 1.8;
+            margin-bottom: 23px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 13px 26px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .gold-btn:hover {
+            background: var(--white);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .dress-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                padding: 20px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .collection {
+                padding: 35px 6%;
+            }
+
+            .dress-container {
+                grid-template-columns: 1fr;
+            }
+
+            .dress-card img {
+                height: 350px;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <div>
+            <h1>Elegant <span>Dresses</span></h1>
+
+            <p>
+                Discover timeless elegance with our beautiful
+                dress collection. Choose your favorite style,
+                select your fabric and color, and create a dress
+                that reflects your personal style.
+            </p>
+        </div>
+    </section>
+
+    <!-- ELEGANT DRESS COLLECTION -->
+    <section class="collection">
+
+        <div class="section-heading">
+            <h2>Our <span>Elegant Collection</span></h2>
+            <p>
+                Beautiful designs for formal events,
+                dinners and special occasions.
+            </p>
+        </div>
+
+        <div class="dress-container">
+
+            <!-- DRESS 1 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+                    alt="Classic elegant dress">
+
+                <div class="dress-info">
+                    <h3>Classic Elegant Dress</h3>
+                    <p>
+                        A timeless design for special events
+                        and elegant evening gatherings.
+                    </p>
+                    <div class="price">Rs. 4,500</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 2 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+                    alt="Graceful designer dress">
+
+                <div class="dress-info">
+                    <h3>Graceful Designer Dress</h3>
+                    <p>
+                        A sophisticated look for parties
+                        and memorable celebrations.
+                    </p>
+                    <div class="price">Rs. 5,500</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 3 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+                    alt="Premium designer gown">
+
+                <div class="dress-info">
+                    <h3>Premium Designer Gown</h3>
+                    <p>
+                        An elegant statement outfit for
+                        formal occasions and evening events.
+                    </p>
+                    <div class="price">Rs. 8,000</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 4 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=700&q=80"
+                    alt="Stylish formal dress">
+
+                <div class="dress-info">
+                    <h3>Stylish Formal Dress</h3>
+                    <p>
+                        A refined outfit for dinners,
+                        celebrations and formal gatherings.
+                    </p>
+                    <div class="price">Rs. 6,000</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 5 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=80"
+                    alt="Modern elegant dress">
+
+                <div class="dress-info">
+                    <h3>Modern Elegant Dress</h3>
+                    <p>
+                        A contemporary outfit with a simple
+                        and sophisticated style.
+                    </p>
+                    <div class="price">Rs. 3,500</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 6 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80"
+                    alt="Elegant occasion wear">
+
+                <div class="dress-info">
+                    <h3>Elegant Occasion Wear</h3>
+                    <p>
+                        A charming design for family gatherings
+                        and special celebrations.
+                    </p>
+                    <div class="price">Rs. 5,000</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CUSTOM ORDER -->
+    <section class="custom-order">
+        <h2>Create Your Dream Dress</h2>
+
+        <p>
+            Select your favorite fabric, color, design
+            and measurements to personalize your outfit.
+        </p>
+
+        <a href="customize.html" class="gold-btn">
+            Start Customizing
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 <span>StyleCraft</span> — Custom Fashion Studio
+    </footer>
+
+</body>
+</html>

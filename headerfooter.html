@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleCraft - Header and Footer</title>
+
+    <style>
+        /* ===== GENERAL STYLING ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        /* LOGO */
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        /* NAVIGATION LINKS */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* LOGIN AND SIGNUP BUTTONS */
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        /* SMALL GAP BETWEEN LOGIN AND SIGNUP */
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* ===== DEMO CONTENT ===== */
+        .demo-content {
+            flex: 1;
+            min-height: 350px;
+            padding: 70px 7%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .demo-content h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .demo-content h1 span {
+            color: var(--gold);
+        }
+
+        .demo-content p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .demo-btn:hover {
+            background: var(--navy);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 45px 7% 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #DDDDDD;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff25;
+            padding-top: 18px;
+            text-align: center;
+            color: #CCCCCC;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1000px) {
+            .navbar {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .logo {
+                width: 100%;
+                font-size: 29px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-links a.nav-btn {
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
+            .demo-content {
+                padding: 50px 6%;
+            }
+
+            .demo-content h1 {
+                font-size: 32px;
+            }
+
+            .footer {
+                padding: 35px 6% 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ===== DEMO CONTENT ===== -->
+    <!-- Apne actual page mein is section ki jagah
+         us page ka original content rakhein. -->
+
+    <main class="demo-content">
+
+        <h1>Welcome to <span>StyleCraft</span></h1>
+
+        <p>
+            Your personal fashion studio.
+            Discover beautiful collections, choose your favorite
+            designs, and create a style that is uniquely yours.
+        </p>
+
+        <a href="shop.html" class="demo-btn">
+            Explore Collections →
+        </a>
+
+    </main>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <!-- About -->
+            <div>
+                <h3>StyleCraft</h3>
+
+                <p>
+                    Your personal fashion studio.
+                    Design your dream outfit with your
+                    favorite colors, fabrics and styles.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="customize.html">Customize</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3>Contact Us</h3>
+
+                <p>Email: info@stylecraft.com</p>
+                <p>Phone: +92 300 0000000</p>
+                <p>Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 StyleCraft - Custom Fashion Studio.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

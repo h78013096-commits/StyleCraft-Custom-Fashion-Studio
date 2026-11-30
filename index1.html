@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleCraft | Custom Fashion Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root{
+    --navy:#111b2b;
+    --gold:#c7a15a;
+    --cream:#f3f1ec;
+    --text:#27313d;
+    --muted:#606976;
+    --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:"DM Sans",Arial,sans-serif;
+    color:var(--text);
+    background:#fff;
+}
+a{text-decoration:none;color:inherit}
+
+/* NAVBAR */
+nav{
+    height:78px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fff;
+    position:relative;
+    z-index:20;
+}
+.logo{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:30px;
+    font-weight:600;
+}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+    font-size:14px;
+    font-weight:500;
+    position:relative;
+}
+.nav-links a:hover,
+.nav-links a.active{color:var(--gold)}
+.nav-links a.active:after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-11px;
+    height:2px;
+    background:var(--gold);
+}
+.nav-right{display:flex;align-items:center;gap:25px}
+.login{font-size:14px;font-weight:600}
+.signup{
+    background:var(--navy);
+    color:#fff;
+    padding:12px 23px;
+    font-size:14px;
+    font-weight:600;
+}
+.signup:hover{background:var(--gold);color:var(--navy)}
+
+/* HERO */
+.hero{
+    min-height:570px;
+    position:relative;
+    overflow:hidden;
+    background:var(--cream);
+    padding:58px 8% 0;
+}
+.hero-content{
+    width:58%;
+    position:relative;
+    z-index:8;
+}
+.hero h1{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:76px;
+    line-height:.98;
+    letter-spacing:-3px;
+    color:var(--navy);
+    margin-bottom:25px;
+}
+.hero p{
+    max-width:530px;
+    font-size:18px;
+    line-height:1.65;
+    color:#4f5865;
+    margin-bottom:27px;
+}
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--gold);
+    color:var(--navy);
+    padding:14px 28px;
+    font-size:14px;
+    font-weight:700;
+}
+.btn:hover{background:var(--navy);color:#fff}
+
+/* DECORATIONS */
+.star{
+    position:absolute;
+    left:17%;
+    top:210px;
+    z-index:3;
+    font-size:65px;
+    color:var(--navy);
+    transform:rotate(45deg);
+}
+.brush{
+    position:absolute;
+    height:2px;
+    background:var(--navy);
+    transform:rotate(-20deg);
+    opacity:.7;
+    z-index:2;
+}
+.brush.one{left:30%;top:345px;width:85px}
+.brush.two{left:31%;top:358px;width:55px}
+.brush.three{right:17%;bottom:105px;width:130px;background:var(--gold)}
+
+.panel{
+    position:absolute;
+    z-index:1;
+    background:#fff;
+    opacity:.78;
+}
+.panel.left{
+    left:-45px;
+    bottom:-105px;
+    width:300px;
+    height:285px;
+    background:#c9ddec;
+    transform:rotate(12deg);
+}
+.panel.center{
+    left:36%;
+    bottom:-125px;
+    width:430px;
+    height:430px;
+    transform:rotate(-14deg);
+}
+.panel.right{
+    right:3%;
+    top:75px;
+    width:285px;
+    height:335px;
+    background:#ded9d0;
+    transform:rotate(-13deg);
+}
+
+/* IMAGE POSITIONS */
+.fashion-model{
+    position:absolute;
+    z-index:5;
+    display:block;
+    object-fit:contain;
+    object-position:center bottom;
+    pointer-events:none;
+}
+
+/* LEFT WOMAN */
+.model-left{
+    left:0;
+    bottom:-5px;
+    width:300px;
+    max-height:390px;
+}
+
+/* CENTER WOMAN */
+.model-center{
+    left:38%;
+    bottom:-40px;
+    width:440px;
+    max-height:550px;
+}
+
+/* RIGHT MODEL */
+.model-right{
+    right:1.5%;
+    bottom:205px;
+    width:320px;
+    max-height:455px;
+}
+
+/* PRODUCTS */
+.products{
+    padding:48px 8%;
+    background:#fff;
+    text-align:center;
+}
+.section-title{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:38px;
+    color:var(--navy);
+}
+.section-line{
+    width:58px;
+    height:4px;
+    background:var(--gold);
+    margin:13px auto 30px;
+}
+.product-container{
+    max-width:1120px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+.product-card{
+    border:1px solid #e5e0d7;
+    padding:25px;
+    text-align:left;
+    display:grid;
+    grid-template-columns:70px 1fr;
+    column-gap:16px;
+    align-items:center;
+    min-height:135px;
+    transition:.25s ease;
+}
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 14px 30px rgba(17,27,43,.09);
+}
+.product-icon{
+    grid-row:span 3;
+    text-align:center;
+    font-size:42px;
+    color:var(--gold);
+}
+.product-card h3{font-size:16px;margin-bottom:6px}
+.product-card p{
+    color:#68707b;
+    font-size:13px;
+    line-height:1.55;
+    margin-bottom:7px;
+}
+.details{
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+}
+.details:after{content:"  →";color:var(--gold);font-size:17px}
+
+/* HOW IT WORKS */
+.how-it-works{
+    background:var(--navy);
+    color:#fff;
+    text-align:center;
+    padding:28px 8px;
+    border-bottom:3px solid var(--gold);
+}
+.how-it-works h2{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:31px;
+}
+.how-line{
+    width:55px;
+    height:3px;
+    background:var(--gold);
+    margin:10px auto 22px;
+}
+.steps{
+    max-width:1050px;
+    margin:auto;
+    display:flex;
+    gap:18px;
+}
+.step{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    text-align:left;
+}
+.number{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--gold);
+    color:var(--navy);
+    display:grid;
+    place-items:center;
+    font-weight:700;
+    flex-shrink:0;
+}
+.step:not(:last-child):after{
+    content:"";
+    height:2px;
+    flex:1;
+    margin-left:12px;
+    background:var(--gold);
+}
+
+/* FOOTER */
+footer{
+    background:var(--navy);
+    color:#fff;
+    text-align:center;
+    padding:15px;
+}
+footer p{font-size:13px;margin:4px}
+footer span{color:var(--gold)}
+.tagline{
+    font-family:"Playfair Display",Georgia,serif;
+    font-style:italic;
+    font-size:11px;
+}
+
+/* TABLET */
+@media(max-width:1000px){
+    .hero h1{font-size:58px}
+    .model-left{width:230px}
+    .model-center{width:360px;left:43%}
+    .model-right{width:250px;right:-15px;bottom:205px}
+    .product-container{grid-template-columns:1fr;max-width:650px}
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    nav{
+        height:auto;
+        padding:18px 6%;
+        flex-wrap:wrap;
+        gap:18px;
+    }
+    .nav-links{
+        order:3;
+        width:100%;
+        justify-content:center;
+        gap:18px;
+    }
+    .nav-right{gap:12px}
+    .hero{
+        min-height:730px;
+        padding:42px 7% 0;
+    }
+    .hero-content{
+        width:100%;
+        text-align:center;
+    }
+    .hero h1{
+        font-size:44px;
+        letter-spacing:-1px;
+    }
+    .hero p{
+        font-size:15px;
+        margin-left:auto;
+        margin-right:auto;
+    }
+    .star{left:8%;top:295px;font-size:35px}
+    .model-center{
+        width:310px;
+        left:50%;
+        transform:translateX(-50%);
+        bottom:-30px;
+    }
+    .model-left{
+        width:145px;
+        left:-25px;
+        bottom:-8px;
+    }
+    .model-right{
+        width:145px;
+        right:-35px;
+        bottom:215px;
+    }
+    .panel.center{
+        width:290px;
+        height:310px;
+        left:50%;
+        transform:translateX(-50%) rotate(-14deg);
+    }
+    .steps{
+        flex-direction:column;
+        max-width:310px;
+        margin:auto;
+    }
+    .step{width:100%}
+    .step:not(:last-child):after{display:none}
+}
+
+@media(max-width:500px){
+    .hero{min-height:700px}
+    .hero h1{font-size:36px}
+    .model-left{display:none}
+    .model-center{width:245px}
+    .model-right{width:105px;right:-20px}
+    .nav-links{gap:13px}
+    .nav-links a{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Style<span>Craft</span></div>
+
+    <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-right">
+        <a href="#" class="login">Login</a>
+        <a href="#" class="signup">Sign up</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Make Your<br>Own Style</h1>
+
+        <p>
+            Fashion you can buy, but style you possess.
+            The key to style is learning who you are,
+            which takes years.
+        </p>
+
+        <a href="products.html" class="btn">
+            Customize Now <span>→</span>
+        </a>
+    </div>
+
+    <div class="star">✦</div>
+    <div class="brush one"></div>
+    <div class="brush two"></div>
+    <div class="brush three"></div>
+
+    <div class="panel left"></div>
+    <div class="panel center"></div>
+    <div class="panel right"></div>
+
+    <!--
+      IMPORTANT:
+      Put these 3 image files in the SAME folder as index.html.
+      Use transparent PNG images for the clean cut-out effect.
+
+      left-removebg-preview.png   = left female model
+      center-removebg-preview.png = center female model
+      right-removebg-preview.png  = right male model
+    -->
+
+    <img src="left-removebg-preview.png" onerror="this.onerror=null;this.src='left-removebg-preview.svg'"
+         class="fashion-model model-left"
+         alt="Female fashion model">
+
+    <img src="center-removebg-preview.png"
+         class="fashion-model model-center"
+         alt="Main female fashion model">
+
+    <img src="right-removebg-preview.png" onerror="this.onerror=null;this.src='right-removebg-preview.svg'"
+         class="fashion-model model-right"
+         alt="Male fashion model">
+
+</section>
+
+<section class="products">
+    <h2 class="section-title">Our Featured Products</h2>
+    <div class="section-line"></div>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <div class="product-icon">♧</div>
+            <h3>Custom Dresses</h3>
+            <p>Design your dress with your favorite fabric and colors.</p>
+            <a href="products.html" class="details">View Details</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-icon">♢</div>
+            <h3>Custom Shoes</h3>
+            <p>Choose your preferred style, color and design.</p>
+            <a href="products.html" class="details">View Details</a>
+        </div>
+
+        <div class="product-card">
+            <div class="product-icon">♧</div>
+            <h3>Traditional Wear</h3>
+            <p>Create beautiful traditional outfits with custom stitching.</p>
+            <a href="products.html" class="details">View Details</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="how-line"></div>
+
+    <div class="steps">
+        <div class="step"><span class="number">1</span><span>Select Your Product</span></div>
+        <div class="step"><span class="number">2</span><span>Customize Your Design</span></div>
+        <div class="step"><span class="number">3</span><span>Enter Your Measurements</span></div>
+        <div class="step"><span class="number">4</span><span>Place Your Order</span></div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 <span>StyleCraft</span> - Custom Fashion Studio</p>
+    <p class="tagline">Design Your Style, Your Way!</p>
+</footer>
+
+</body>
+</html>

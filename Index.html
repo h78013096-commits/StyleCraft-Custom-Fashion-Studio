@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleCraft - Custom Fashion Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #17243A;
+    --gold: #C5A15B;
+    --white: #FFFFFF;
+    --cream: #FAF9F6;
+    --text: #555555;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+/* PAGE LOADING ANIMATION */
+body {
+    animation: pageLoad 1s ease;
+}
+
+@keyframes pageLoad {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--navy);
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 90px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px #00000015;
+    animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.logo {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    line-height: 1.1;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.logo small {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-links a:not(.nav-btn)::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    left: 0;
+    bottom: -6px;
+    transition: 0.3s;
+}
+
+.nav-links a:not(.nav-btn):hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links a.nav-btn {
+    background: var(--gold);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a.nav-btn:hover {
+    background: white;
+    color: var(--navy);
+    transform: translateY(-3px);
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px 7%;
+    gap: 40px;
+    background: var(--cream);
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 590px;
+    animation: slideLeft 1.2s ease;
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-70px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.subtitle {
+    color: #A88743;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    color: var(--navy);
+    font-size: clamp(38px, 4.5vw, 62px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.main-btn:hover {
+    background: var(--navy);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #17243A30;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideRight 1.2s ease;
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(70px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 490px;
+    height: 440px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 28px 7%;
+    gap: 20px;
+    background: white;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 6px;
+    transition: 0.4s;
+}
+
+.feature:hover {
+    background: var(--cream);
+    transform: translateY(-6px);
+}
+
+.feature-icon {
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.feature h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    color: #777;
+    font-size: 11px;
+}
+
+/* SECTION */
+.section {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.section-subtitle {
+    color: #A88743;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.section h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 38px;
+}
+
+/* CATEGORY CARDS */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.5s;
+    opacity: 0;
+    transform: translateY(45px);
+}
+
+.category-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px #17243A20;
+}
+
+.category-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    transition: 0.6s;
+}
+
+.category-card:hover img {
+    transform: scale(1.07);
+}
+
+.category-info {
+    padding: 20px;
+    position: relative;
+    background: white;
+}
+
+.category-info h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.category-info p {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.category-info a {
+    color: #A88743;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.category-info a:hover {
+    color: var(--navy);
+}
+
+/* CUSTOMIZATION BANNER */
+.custom-banner {
+    margin: 0 7% 70px;
+    padding: 55px 30px;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-banner::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid #C5A15B55;
+    border-radius: 50%;
+    top: -100px;
+    left: -70px;
+}
+
+.custom-banner h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.custom-banner p {
+    color: #e0e0e0;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+.footer {
+    background: var(--navy);
+    color: white;
+    padding: 45px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.footer h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.footer p,
+.footer a {
+    color: #ddd;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff25;
+    padding-top: 18px;
+    text-align: center;
+    color: #ccc;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 45px 5%;
+        gap: 25px;
+    }
+
+    .hero-image img {
+        height: 380px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 25px 5%;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .categories {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo {
+        width: 100%;
+        font-size: 29px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-image img {
+        height: 350px;
+        max-width: 100%;
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 22px 4%;
+    }
+
+    .feature {
+        gap: 8px;
+    }
+
+    .feature-icon {
+        font-size: 23px;
+    }
+
+    .feature h3 {
+        font-size: 12px;
+    }
+
+    .feature p {
+        font-size: 10px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card img {
+        height: 300px;
+    }
+
+    .custom-banner {
+        margin: 0 5% 50px;
+        padding: 40px 18px;
+    }
+
+    .custom-banner h2 {
+        font-size: 28px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+/* ACCESSIBILITY: REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        Style<span>Craft</span>
+        <small>CUSTOM FASHION STUDIO</small>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="customize.html">Customize</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="nav-btn">Login</a>
+        <a href="signup.html" class="nav-btn">Signup</a>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="subtitle">
+            YOUR STYLE • YOUR CHOICE
+        </div>
+
+        <h1>
+            Custom Fashion<br>
+            <span>Made Just for You</span>
+        </h1>
+
+        <p>
+            Design your dream outfit with our easy customization
+            options. Choose your favorite fabric, color and design
+            to create a fashion piece that is uniquely yours.
+        </p>
+
+        <a href="customize.html" class="main-btn">
+            Start Customizing 
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="center-removebg-preview.png"
+             alt="Elegant fashion model">
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features reveal">
+
+    <div class="feature">
+        <div class="feature-icon">✂</div>
+        <div>
+            <h3>Custom Designs</h3>
+            <p>Your design, your way</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">♧</div>
+        <div>
+            <h3>Quality Fabric</h3>
+            <p>Carefully selected</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">◇</div>
+        <div>
+            <h3>Premium Quality</h3>
+            <p>Made with care</p>
+        </div>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">♡</div>
+        <div>
+            <h3>Customer Support</h3>
+            <p>We are here to help</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="collections">
+
+    <div class="section-subtitle reveal">
+        POPULAR CATEGORIES
+    </div>
+
+    <h2 class="reveal">Explore Our Collections</h2>
+
+    <p class="section-description reveal">
+        Discover your favorite styles and make them your own.
+    </p>
+
+    <div class="categories">
+
+        <div class="category-card">
+            <img src="84bd6b8f20eb20263c4521ef50b21921.jpg"
+                 alt="Elegant Dresses">
+            <div class="category-info">
+                <h3>Elegant Dresses</h3>
+                <p>Choose a dress and customize your style.</p>
+                <a href="Elegant Dresses.html">Explore Dresses →</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="blue-organza-saree-blouse-with-saree-tra.jpg"
+                 alt="Traditional Wear">
+            <div class="category-info">
+                <h3>Traditional Wear</h3>
+                <p>Create a beautiful outfit for every occasion.</p>
+                <a href="Traditional wear.html">Explore Collection →</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="the-royal-maroon-pishwas-maroon-gown-mar.jpg"
+                 alt="Bridal Wear">
+            <div class="category-info">
+                <h3>Bridal Wear Dresses</h3>
+                <p>Create a beautiful outfit for your special day.</p>
+                <a href="Bridal Wear.html">Explore Collection →</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="mauve-royal-elegance-luxury-embroidered-.jpg"
+                 alt="Party Wear">
+            <div class="category-info">
+                <h3>Party Wear</h3>
+                <p>Discover elegant styles for special events.</p>
+                <a href="Party Wear.html">Explore Collection →</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="elegant-pink-womens-handbag-stylish-fash.jpg"
+                 alt="Handbags">
+            <div class="category-info">
+                <h3>Handbags</h3>
+                <p>Complete your look with stylish handbags.</p>
+                <a href="Handbags.html">Explore Collection →</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <img src="erika-fane-white-heels-with-silver-accen.jpg"
+                 alt="Fashion Shoes">
+            <div class="category-info">
+                <h3>Fashion Shoes</h3>
+                <p>Discover footwear for your personal style.</p>
+                <a href="Fashion Shoes.html">Explore Shoes →</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CUSTOMIZATION BANNER -->
+<section class="custom-banner reveal">
+
+    <h2>Create Your Own Style</h2>
+
+    <p>
+        Select your fabric, choose your color, upload your
+        favorite design and enter your measurements.
+        Your fashion, your rules!
+    </p>
+
+    <a href="customize.html" class="main-btn">
+        Customize Your Outfit →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>StyleCraft</h3>
+            <p>
+                Your personal fashion studio.
+                Design your dream outfit with your
+                favorite colors, fabrics and styles.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="customize.html">Customize</a>
+                <a href="about.html">About Us</a>
+            </div>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>Email: info@stylecraft.com</p>
+            <p>Phone: +92 300 0000000</p>
+            <p>Pakistan</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 StyleCraft - Custom Fashion Studio.
+        All Rights Reserved.
+    </div>
+
+</footer>
+
+<!-- ANIMATION JAVASCRIPT -->
+<script>
+
+// Scroll reveal animation
+const revealElements = document.querySelectorAll(
+    '.reveal, .category-card'
+);
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('active');
+            entry.target.classList.add('show');
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach((element, index) => {
+
+    if (element.classList.contains('category-card')) {
+        element.style.transitionDelay = (index * 0.10) + 's';
+    }
+
+    observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
