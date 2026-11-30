@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Party Wear | StyleCraft</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* GENERAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* PARTY WEAR BANNER */
+        .banner {
+            background: linear-gradient(
+                rgba(23, 36, 58, 0.80),
+                rgba(23, 36, 58, 0.80)
+            ),
+            url("https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--white);
+        }
+
+        .banner h1 {
+            font-family: Georgia, serif;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .banner h1 span {
+            color: var(--gold);
+        }
+
+        .banner p {
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: auto;
+            color: #F4F4F4;
+        }
+
+        /* COLLECTION SECTION */
+        .collection {
+            padding: 55px 7%;
+            flex: 1;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 span {
+            color: var(--gold);
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* DRESS CARDS */
+        .dress-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .dress-card {
+            background: var(--white);
+            border: 1px solid #E9E1D2;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 18px rgba(23, 36, 58, 0.07);
+        }
+
+        .dress-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(23, 36, 58, 0.14);
+        }
+
+        .dress-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dress-info {
+            padding: 22px;
+        }
+
+        .dress-info h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .dress-info p {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.8;
+            min-height: 47px;
+            margin-bottom: 13px;
+        }
+
+        .price {
+            color: #A47D36;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .customize-btn {
+            display: block;
+            text-align: center;
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* CUSTOM DESIGN SECTION */
+        .custom-order {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 10px;
+        }
+
+        .custom-order h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 14px;
+        }
+
+        .custom-order p {
+            color: #EEEEEE;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 23px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .gold-btn:hover {
+            background: var(--white);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1000px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .dress-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                padding: 20px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .collection {
+                padding: 35px 6%;
+            }
+
+            .dress-container {
+                grid-template-columns: 1fr;
+            }
+
+            .dress-card img {
+                height: 350px;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- PARTY WEAR BANNER -->
+    <section class="banner">
+        <div>
+            <h1>Party <span>Wear Collection</span></h1>
+
+            <p>
+                Celebrate every special moment in style.
+                Explore our elegant party wear collection and
+                personalize your favorite outfit with your
+                preferred fabric, color and design.
+            </p>
+        </div>
+    </section>
+
+    <!-- PARTY WEAR PRODUCTS -->
+    <section class="collection">
+
+        <div class="section-heading">
+            <h2>Our <span>Party Wear</span></h2>
+            <p>
+                Discover beautiful designs for parties,
+                celebrations and memorable occasions.
+            </p>
+        </div>
+
+        <div class="dress-container">
+
+            <!-- DRESS 1 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+                    alt="Elegant party dress">
+
+                <div class="dress-info">
+                    <h3>Elegant Party Dress</h3>
+                    <p>
+                        A graceful outfit for evening parties
+                        and special celebrations.
+                    </p>
+                    <div class="price">Rs. 4,500</div>
+
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 2 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+                    alt="Classic celebration dress">
+
+                <div class="dress-info">
+                    <h3>Classic Celebration Dress</h3>
+                    <p>
+                        A timeless design for birthdays,
+                        dinners and family gatherings.
+                    </p>
+                    <div class="price">Rs. 5,000</div>
+
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 3 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+                    alt="Premium designer gown">
+
+                <div class="dress-info">
+                    <h3>Premium Party Gown</h3>
+                    <p>
+                        A sophisticated look for formal
+                        parties and special events.
+                    </p>
+                    <div class="price">Rs. 8,000</div>
+
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 4 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=700&q=80"
+                    alt="Designer party outfit">
+
+                <div class="dress-info">
+                    <h3>Designer Party Outfit</h3>
+                    <p>
+                        A stylish choice for celebrations
+                        and fashionable occasions.
+                    </p>
+                    <div class="price">Rs. 6,500</div>
+
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 5 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=80"
+                    alt="Modern chic dress">
+
+                <div class="dress-info">
+                    <h3>Modern Chic Dress</h3>
+                    <p>
+                        A contemporary design for casual
+                        and festive parties.
+                    </p>
+                    <div class="price">Rs. 3,500</div>
+
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+            <!-- DRESS 6 -->
+            <div class="dress-card">
+                <img
+                    src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80"
+                    alt="Special occasion outfit">
+
+                <div class="dress-info">
+                    <h3>Special Occasion Wear</h3>
+                    <p>
+                        A charming outfit for parties
+                        and family celebrations.
+                    </p>
+                    <div class="price">Rs. 5,500</div>
+
+                    <a href="customize.html" class="customize-btn">
+                        Customize Dress
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CUSTOM DESIGN SECTION -->
+    <section class="custom-order">
+        <h2>Create Your Own Party Dress</h2>
+
+        <p>
+            Choose your favorite color, fabric, design
+            and measurements with StyleCraft.
+        </p>
+
+        <a href="customize.html" class="gold-btn">
+            Start Customizing
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 <span>StyleCraft</span> — Custom Fashion Studio
+    </footer>
+
+</body>
+</html>

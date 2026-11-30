@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleCraft | Shop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* ===== GENERAL STYLING ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* ===== SHOP INTRO ===== */
+        .shop-intro {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .shop-intro .subtitle {
+            color: #A78343;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+
+        .shop-intro h1 {
+            font-family: Georgia, serif;
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
+
+        .shop-intro h1 span {
+            color: var(--gold);
+        }
+
+        .shop-intro p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ===== PRODUCT SECTION ===== */
+        .shop-container {
+            width: 86%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 20px 0 65px;
+            flex: 1;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid #E9E3D9;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(23, 36, 58, 0.10);
+        }
+
+        .product-image {
+            height: 290px;
+            background: #F0EDE7;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.04);
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .category {
+            color: #A78343;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .product-info h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 44px;
+            margin-bottom: 16px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .customize-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            padding: 11px 15px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* ===== CUSTOMIZATION BANNER ===== */
+        .custom-banner {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 10px;
+        }
+
+        .custom-banner h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .custom-banner h2 span {
+            color: var(--gold);
+        }
+
+        .custom-banner p {
+            color: #E0E2E6;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 13px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .banner-btn:hover {
+            background: var(--white);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 45px 7% 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #DDDDDD;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff25;
+            padding-top: 18px;
+            text-align: center;
+            color: #CCCCCC;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1000px) {
+            .navbar {
+                padding: 18px 4%;
+                gap: 20px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .logo small {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links a.nav-btn {
+                padding: 11px 14px;
+            }
+
+            .shop-container {
+                width: 92%;
+            }
+
+            .product-grid {
+                gap: 18px;
+            }
+
+            .product-image {
+                height: 240px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .nav-links a.nav-btn + a.nav-btn {
+                margin-left: 0;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .shop-intro h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 320px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .shop-intro h1 {
+                font-size: 31px;
+            }
+
+            .custom-banner h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="navbar">
+
+        <a href="Dashboard.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- ===== SHOP INTRODUCTION ===== -->
+    <section class="shop-intro">
+
+        <div class="subtitle">DISCOVER YOUR STYLE</div>
+
+        <h1>Explore Our <span>Collection</span></h1>
+
+        <p>
+            Discover beautiful fashion pieces and customize them
+            according to your personal style.
+        </p>
+
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <main class="shop-container">
+
+        <div class="section-heading">
+            <h2>Our Fashion Collection</h2>
+            <p>Explore 18 styles and customize your favorite look.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- PRODUCT 1 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+                         alt="Elegant traditional embroidered dress" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Traditional Wear</p>
+                    <h3>Elegant Embroidered Dress</h3>
+                    <p class="description">A graceful traditional outfit with a customizable finish.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 3,500</span>
+                        <a href="Customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 2 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=85"
+                         alt="Women's modern everyday outfit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Modern Wear</p>
+                    <h3>Classic Everyday Outfit</h3>
+                    <p class="description">A versatile outfit designed for comfort and everyday style.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 2,800</span>
+                        <a href="Customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 3 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+                         alt="Stylish jacket" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Outerwear</p>
+                    <h3>Stylish Jacket</h3>
+                    <p class="description">Personalize your jacket with colors and design details.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 4,000</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 4 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=85"
+                         alt="Festive women's traditional outfit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Traditional Wear</p>
+                    <h3>Festive Shalwar Kameez</h3>
+                    <p class="description">A festive look with your choice of fabric and detailing.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 3,800</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 5 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+                         alt="Luxury party dress" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Formal Wear</p>
+                    <h3>Luxury Party Dress</h3>
+                    <p class="description">A statement outfit for celebrations and special occasions.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 5,500</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 6 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e1?auto=format&fit=crop&w=700&q=85"
+                         alt="Printed women's kurti" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Ethnic Wear</p>
+                    <h3>Printed Kurti</h3>
+                    <p class="description">A comfortable kurti with a print and color of your choice.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 1,800</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 7 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+                         alt="Elegant evening gown" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Formal Wear</p>
+                    <h3>Evening Gown</h3>
+                    <p class="description">A sophisticated gown you can personalize for your event.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 6,500</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 8 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+                         alt="Anarkali inspired traditional suit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Traditional Wear</p>
+                    <h3>Anarkali Suit</h3>
+                    <p class="description">A flowing Anarkali-inspired outfit for a graceful look.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 4,500</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 9 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=85"
+                         alt="Women's two piece suit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Ethnic Wear</p>
+                    <h3>Two-Piece Suit</h3>
+                    <p class="description">Pair your preferred fabric and shade for a coordinated outfit.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 2,600</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 10 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+                         alt="Bridal lehenga outfit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Bridal Wear</p>
+                    <h3>Bridal Lehenga</h3>
+                    <p class="description">A special-occasion design with customizable details.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 12,000</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 11 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+                         alt="Traditional saree style outfit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Traditional Wear</p>
+                    <h3>Festive Saree</h3>
+                    <p class="description">Choose a beautiful fabric and finish for your occasion.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 4,800</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 12 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+                         alt="Long maxi dress" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Modern Wear</p>
+                    <h3>Long Maxi Dress</h3>
+                    <p class="description">A flowing maxi dress made to match your personal style.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 3,200</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 13 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e1?auto=format&fit=crop&w=700&q=85"
+                         alt="Casual women's tunic" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Casual Wear</p>
+                    <h3>Casual Tunic</h3>
+                    <p class="description">An easy-to-style tunic for relaxed everyday wear.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 1,900</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 14 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=85"
+                         alt="Office wear women's suit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Formal Wear</p>
+                    <h3>Office Wear Suit</h3>
+                    <p class="description">A polished outfit suitable for work and formal settings.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 3,900</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 15 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+                         alt="Party wear outfit" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Party Wear</p>
+                    <h3>Sequin Party Outfit</h3>
+                    <p class="description">Add your preferred details for a sparkling party look.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 5,900</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 16 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+                         alt="Classic long coat" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Outerwear</p>
+                    <h3>Classic Long Coat</h3>
+                    <p class="description">A smart outer layer with a style and fit of your choice.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 5,200</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 17 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99a5b2c1b0f1?auto=format&fit=crop&w=700&q=85"
+                         alt="Children's festive dress" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Kids Wear</p>
+                    <h3>Kids Festive Dress</h3>
+                    <p class="description">A cheerful festive outfit with customizable fabric options.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 2,200</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PRODUCT 18 -->
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+                         alt="Fashion clothing inspiration" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <p class="category">Custom Design</p>
+                    <h3>Your Own Design</h3>
+                    <p class="description">Bring your idea and create a personalized fashion piece.</p>
+                    <div class="product-bottom">
+                        <span class="price">From Rs. 3,000</span>
+                        <a href="customize.html" class="customize-btn">Customize</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <!-- ===== CUSTOMIZATION BANNER ===== -->
+    <section class="custom-banner">
+
+        <h2>Your Fashion, <span>Your Choice</span></h2>
+
+        <p>
+            Choose your fabric, select your color,
+            upload a reference design and create an outfit
+            that reflects your personal style.
+        </p>
+
+        <a href="customize.html" class="banner-btn">
+            Start Customizing
+        </a>
+
+    </section>
+<!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <!-- About -->
+            <div>
+                <h3>StyleCraft</h3>
+
+                <p>
+                    Your personal fashion studio.
+                    Design your dream outfit with your
+                    favorite colors, fabrics and styles.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="customize.html">Customize</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3>Contact Us</h3>
+
+                <p>Email: info@stylecraft.com</p>
+                <p>Phone: +92 300 0000000</p>
+                <p>Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 StyleCraft - Custom Fashion Studio.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

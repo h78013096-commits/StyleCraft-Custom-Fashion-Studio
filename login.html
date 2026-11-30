@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleCraft | Login</title>
+
+    <style>
+        /* ===== GENERAL STYLING ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17243A;
+            --gold: #C5A15B;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        /* LOGO */
+        .logo {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        /* NAVIGATION LINKS */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* LOGIN AND SIGNUP BUTTONS */
+        .nav-links a.nav-btn {
+            background: var(--gold);
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: #D5B675;
+            color: var(--navy);
+        }
+
+        /* SMALL GAP BETWEEN LOGIN AND SIGNUP */
+        .nav-links a.nav-btn + a.nav-btn {
+            margin-left: -20px;
+        }
+
+        /* ===== MAIN LOGIN SECTION ===== */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        /* LOGIN CARD */
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            background: var(--white);
+            padding: 38px;
+            border: 1px solid #E5DFD2;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(23, 36, 58, 0.08);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .intro {
+            text-align: center;
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* FORM LABELS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        /* INPUT FIELDS */
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #D5D5D5;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+            background: var(--white);
+        }
+
+        .form-group input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(197, 161, 91, 0.15);
+        }
+
+        /* REMEMBER ME AND FORGOT PASSWORD */
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .remember input {
+            accent-color: var(--gold);
+        }
+
+        .options a {
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            color: var(--gold);
+        }
+
+        /* LOGIN BUTTON */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #B18B43;
+        }
+
+        /* SIGNUP LINK */
+        .signup {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #555555;
+        }
+
+        .signup a {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .signup a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 45px 7% 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer p,
+        .footer a {
+            color: #DDDDDD;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid #ffffff25;
+            padding-top: 18px;
+            text-align: center;
+            color: #CCCCCC;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1000px) {
+            .navbar {
+                padding: 18px 4%;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .logo small {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .nav-links a.nav-btn {
+                padding: 11px 14px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+                justify-content: center;
+                padding: 20px 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .nav-links a.nav-btn + a.nav-btn {
+                margin-left: 0;
+            }
+
+            .container {
+                padding: 35px 15px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .login-box {
+                padding: 28px 20px;
+            }
+
+            .login-box h1 {
+                font-size: 27px;
+            }
+
+            .options {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+
+        <a href="Dashboard.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="login.html" class="nav-btn active">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+
+    </header>
+
+    <!-- ===== LOGIN FORM ===== -->
+    <main class="container">
+
+        <section class="login-box">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="intro">
+                Login to your StyleCraft account
+                and continue your fashion journey.
+            </p>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="options">
+
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="forgot-password.html">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+                <p id="login-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <p class="signup">
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <!-- About -->
+            <div>
+                <h3>StyleCraft</h3>
+
+                <p>
+                    Your personal fashion studio.
+                    Design your dream outfit with your
+                    favorite colors, fabrics and styles.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3>Quick Links</h3>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="customize.html">Customize</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3>Contact Us</h3>
+
+                <p>Email: info@stylecraft.com</p>
+                <p>Phone: +92 300 0000000</p>
+                <p>Pakistan</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 StyleCraft - Custom Fashion Studio.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <script src="js/login.js"></script>
+    
+</body>
+</html>
