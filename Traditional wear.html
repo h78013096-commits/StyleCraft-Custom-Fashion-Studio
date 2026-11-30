@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traditional Wear | StyleCraft</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FAF9F6;
+            color: #17243A;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .navbar {
+            background: #17243A;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 90px;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #C5A15B;
+        }
+
+        .logo small {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #C5A15B;
+        }
+
+        .nav-links .nav-btn {
+            background: #C5A15B;
+            color: white;
+            padding: 12px 17px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .nav-links .nav-btn:hover {
+            background: #D8BB7D;
+            color: #17243A;
+        }
+
+        /* Page Banner */
+        .page-banner {
+            background: #17243A;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-top: 1px solid #C5A15B;
+        }
+
+        .page-banner h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .page-banner h1 span {
+            color: #C5A15B;
+        }
+
+        .page-banner p {
+            color: #E4E4E4;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 3px;
+            background: #C5A15B;
+            margin: 18px auto;
+        }
+
+        /* Products Section */
+        .products-section {
+            width: 86%;
+            max-width: 1250px;
+            margin: 50px auto;
+            flex: 1;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #E6E0D5;
+            border-radius: 7px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(23, 36, 58, 0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            background: #F1EEE7;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #A17A2D;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .customize-btn {
+            display: inline-block;
+            background: #17243A;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: #C5A15B;
+            color: #17243A;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 22px;
+            background: #F0E9DA;
+            border-left: 4px solid #C5A15B;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #17243A;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: #C5A15B;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-links .nav-btn {
+                padding: 9px 12px;
+            }
+
+            .page-banner h1 {
+                font-size: 32px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 350px;
+            }
+
+            .products-section {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Style<span>Craft</span>
+            <small>CUSTOM FASHION STUDIO</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Traditional <span>Wear</span></h1>
+        <div class="gold-line"></div>
+        <p>
+            Celebrate timeless elegance with beautiful traditional outfits.
+            <br>
+            Choose your favorite style and customize it your way.
+        </p>
+    </section>
+
+    <!-- Traditional Wear Products -->
+    <main class="products-section">
+
+        <div class="section-heading">
+            <h2>Our Traditional Collection</h2>
+            <p>Classic designs, elegant fabrics and your personal style.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+                    alt="Traditional embroidered outfit"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Elegant Embroidered Dress</h3>
+                    <p>A graceful traditional outfit for festive occasions.</p>
+                    <div class="price">PKR 8,500</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1583391733956-6c78276477e9?auto=format&fit=crop&w=700&q=85"
+                    alt="Elegant traditional fashion"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Classic Festive Wear</h3>
+                    <p>A sophisticated look for celebrations and family events.</p>
+                    <div class="price">PKR 7,200</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=85"
+                    alt="Women's elegant outfit"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Traditional Party Dress</h3>
+                    <p>An elegant outfit for parties and special gatherings.</p>
+                    <div class="price">PKR 9,000</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=85"
+                    alt="Traditional women's clothing"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Graceful Ethnic Suit</h3>
+                    <p>A versatile traditional style for everyday elegance.</p>
+                    <div class="price">PKR 5,500</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1597983073493-88cd35cf93e8?auto=format&fit=crop&w=700&q=85"
+                    alt="Festive ethnic fashion"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Luxury Wedding Wear</h3>
+                    <p>A statement look for weddings and formal occasions.</p>
+                    <div class="price">PKR 15,000</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=700&q=85"
+                    alt="Elegant modest fashion"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Everyday Traditional Wear</h3>
+                    <p>Comfortable styling with a timeless traditional touch.</p>
+                    <div class="price">PKR 4,000</div>
+                    <a href="customize.html" class="customize-btn">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="note">
+            <strong>Make It Your Own!</strong><br>
+            Select your preferred fabric, color, design and measurements
+            on our Customize page to create your personalized outfit.
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 <span>StyleCraft</span> — Custom Fashion Studio
+    </footer>
+
+</body>
+</html>
